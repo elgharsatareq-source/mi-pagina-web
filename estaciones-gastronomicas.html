@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="es">
 <head>
@@ -6,74 +7,537 @@
 <meta name="theme-color" content="#090807">
 <title>Estaciones gastronómicas · Nintai Cocktails</title>
 <meta name="description" content="Estaciones dulces y saladas para bodas y eventos privados de Nintai Cocktails.">
+
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500;600&family=Jost:wght@200;300;400&display=swap" rel="stylesheet">
+
 <style>
-:root{--bg:#090807;--gold:#c8a875;--ivory:#eee7db;--muted:#b7aa98;--line:rgba(200,168,117,.42)}
-*{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth}
-body{min-height:100vh;background:radial-gradient(ellipse at 50% 20%,rgba(91,67,39,.2),transparent 55%),linear-gradient(135deg,#0b0a09,#11100e 48%,#080807);color:var(--ivory);font-family:'Cormorant Garamond',Georgia,serif;font-weight:400}
-body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.16;background-image:repeating-linear-gradient(117deg,transparent 0 7px,rgba(255,255,255,.025) 8px,transparent 9px 17px);mix-blend-mode:screen}
-a{color:inherit;text-decoration:none}
-.top{position:relative;z-index:1;display:flex;justify-content:space-between;align-items:center;padding:22px clamp(20px,6vw,82px);border-bottom:1px solid rgba(200,168,117,.2);font-family:Jost,sans-serif}
-.logo{font-size:1.05rem;letter-spacing:.34em;font-weight:300}
-.logo small{display:block;text-align:center;color:var(--gold);font-size:.48rem;letter-spacing:.52em}
-.back{font-size:.68rem;letter-spacing:.18em;text-transform:uppercase;color:var(--gold)}
-main{position:relative;z-index:1;width:min(1240px,calc(100% - 64px));margin:0 auto;padding:68px 0 80px;text-align:center}
-.kicker{font:300 .66rem Jost,sans-serif;letter-spacing:.38em;text-transform:uppercase;color:var(--gold)}
-h1{font-size:clamp(2.5rem,7.5vw,4.7rem);font-weight:300;letter-spacing:.13em;text-transform:uppercase;line-height:1.05;margin:16px 0 14px}
-.intro{font-size:1.12rem;color:#c9bfae;max-width:570px;margin:0 auto;line-height:1.5}
-.ornament{display:flex;align-items:center;justify-content:center;gap:14px;margin:34px auto 28px;color:var(--gold);font-size:1rem}
-.ornament:before,.ornament:after{content:"";height:1px;width:min(130px,24vw);background:linear-gradient(90deg,transparent,var(--line))}
-.ornament:after{transform:scaleX(-1)}
-.menu-section{margin:0 auto 34px}
-.station{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.08fr);align-items:center;gap:clamp(28px,5vw,68px);margin:48px auto 58px;text-align:left}
-.station.reverse{grid-template-columns:minmax(0,1.08fr) minmax(0,1fr)}
-.station.reverse .station-copy{order:2}
-.station.reverse .station-photo{order:1}
-.station-copy{padding:10px 0}
-.station h2{justify-content:flex-start;margin:0 0 26px;color:#d8b779;font:500 clamp(1.45rem,2.5vw,2.05rem) Jost,sans-serif;letter-spacing:.2em;text-transform:uppercase;text-shadow:0 2px 18px rgba(200,168,117,.16)}
-.station h2:before{display:none}
-.station h2:after{width:58px;height:2px;background:linear-gradient(90deg,#d8b779,rgba(200,168,117,.18))}
-.station .list{display:block;max-width:none;margin:0}
-.station .list li{padding:10px 0;font-size:1.28rem;line-height:1.35}
-.station-photo{width:100%;height:clamp(300px,38vw,490px);object-fit:cover;display:block;border:1px solid rgba(200,168,117,.34);box-shadow:0 18px 55px rgba(0,0,0,.32)}
-.section-divider{margin:38px auto;color:var(--gold);font-size:1rem;display:flex;align-items:center;justify-content:center;gap:14px}
-.section-divider:before,.section-divider:after{content:"";height:1px;width:90px;background:var(--line)}
-h2{display:flex;align-items:center;justify-content:center;gap:14px;margin:0 auto 22px;color:var(--gold);font:300 .83rem Jost,sans-serif;letter-spacing:.28em;text-transform:uppercase}
-h2:before,h2:after{content:"";height:1px;width:34px;background:var(--line)}
-.list{list-style:none;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 38px;max-width:650px;margin:0 auto}
-.list li{padding:9px 4px;border-bottom:1px solid rgba(200,168,117,.12);font-size:1.24rem;letter-spacing:.015em}
-.dulce .list{max-width:650px}
-.salado .list{max-width:590px}
-.tagline{margin:38px auto 0;color:var(--muted);font:300 .61rem Jost,sans-serif;letter-spacing:.22em;text-transform:uppercase}
-.cta{display:inline-block;margin-top:30px;padding:12px 30px;border:1px solid var(--gold);border-radius:999px;color:var(--ivory);font:300 .68rem Jost,sans-serif;letter-spacing:.2em;text-transform:uppercase;transition:.2s}
-.cta:hover{background:var(--gold);color:#090807}
-footer{position:relative;z-index:1;text-align:center;padding:24px 18px;border-top:1px solid rgba(200,168,117,.18);color:var(--muted);font:300 .62rem Jost,sans-serif;letter-spacing:.22em}
-@media(max-width:560px){
- .top{padding:17px 18px}.logo{font-size:.9rem}.back{font-size:.59rem;letter-spacing:.12em}
- main{padding:54px 0 64px}.list{grid-template-columns:1fr;max-width:380px}
- .list li{font-size:1.2rem;padding:7px 2px}h2{letter-spacing:.2em}.intro{font-size:1.04rem}
+:root {
+  --bg: #090807;
+  --gold: #c8a875;
+  --ivory: #eee7db;
+  --muted: #b7aa98;
+  --line: rgba(200,168,117,.42);
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  min-height: 100vh;
+  background:
+    radial-gradient(ellipse at 50% 20%,rgba(91,67,39,.2),transparent 55%),
+    linear-gradient(135deg,#0b0a09,#11100e 48%,#080807);
+  color: var(--ivory);
+  font-family: 'Cormorant Garamond',Georgia,serif;
+  font-weight: 400;
+}
+
+body:before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  opacity: .16;
+  background-image: repeating-linear-gradient(
+    117deg,
+    transparent 0 7px,
+    rgba(255,255,255,.025) 8px,
+    transparent 9px 17px
+  );
+  mix-blend-mode: screen;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+/* HEADER */
+
+.top {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 22px clamp(20px,6vw,82px);
+  border-bottom: 1px solid rgba(200,168,117,.2);
+  font-family: Jost,sans-serif;
+}
+
+.logo {
+  font-size: 1.05rem;
+  letter-spacing: .34em;
+  font-weight: 300;
+}
+
+.logo small {
+  display: block;
+  text-align: center;
+  color: var(--gold);
+  font-size: .48rem;
+  letter-spacing: .52em;
+}
+
+.back {
+  font-size: .68rem;
+  letter-spacing: .18em;
+  text-transform: uppercase;
+  color: var(--gold);
+}
+
+/* MAIN */
+
+main {
+  position: relative;
+  z-index: 1;
+  width: min(1240px,calc(100% - 64px));
+  margin: 0 auto;
+  padding: 68px 0 80px;
+  text-align: center;
+}
+
+.kicker {
+  font: 300 .66rem Jost,sans-serif;
+  letter-spacing: .38em;
+  text-transform: uppercase;
+  color: var(--gold);
+}
+
+h1 {
+  font-size: clamp(2.5rem,7.5vw,4.7rem);
+  font-weight: 300;
+  letter-spacing: .13em;
+  text-transform: uppercase;
+  line-height: 1.05;
+  margin: 16px 0 14px;
+}
+
+.intro {
+  font-size: 1.12rem;
+  color: #c9bfae;
+  max-width: 570px;
+  margin: 0 auto;
+  line-height: 1.5;
+}
+
+.ornament {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  margin: 34px auto 28px;
+  color: var(--gold);
+  font-size: 1rem;
+}
+
+.ornament:before,
+.ornament:after {
+  content: "";
+  height: 1px;
+  width: min(130px,24vw);
+  background: linear-gradient(90deg,transparent,var(--line));
+}
+
+.ornament:after {
+  transform: scaleX(-1);
+}
+
+/* ESTACIONES */
+
+.station {
+  display: grid;
+  grid-template-columns: minmax(0,1fr) minmax(0,1.08fr);
+  align-items: center;
+  gap: clamp(28px,5vw,68px);
+  margin: 48px auto 58px;
+  text-align: left;
+}
+
+.station.reverse {
+  grid-template-columns: minmax(0,1.08fr) minmax(0,1fr);
+}
+
+.station.reverse .station-copy {
+  order: 2;
+}
+
+.station.reverse .station-photo {
+  order: 1;
+}
+
+.station-copy {
+  padding: 10px 0;
+  min-width: 0;
+}
+
+.station h2 {
+  justify-content: flex-start;
+  margin: 0 0 26px;
+  color: #d8b779;
+  font: 500 clamp(1.45rem,2.5vw,2.05rem) Jost,sans-serif;
+  letter-spacing: .2em;
+  text-transform: uppercase;
+  text-shadow: 0 2px 18px rgba(200,168,117,.16);
+}
+
+.station h2:before {
+  display: none;
+}
+
+.station h2:after {
+  content: "";
+  width: 58px;
+  height: 2px;
+  background: linear-gradient(90deg,#d8b779,rgba(200,168,117,.18));
+}
+
+.station .list {
+  display: block;
+  max-width: none;
+  margin: 0;
+}
+
+.station .list li {
+  padding: 10px 0;
+  font-size: 1.28rem;
+  line-height: 1.35;
+}
+
+.station-photo {
+  width: 100%;
+  height: clamp(300px,38vw,490px);
+  object-fit: cover;
+  object-position: center;
+  display: block;
+  border: 1px solid rgba(200,168,117,.34);
+  box-shadow: 0 18px 55px rgba(0,0,0,.32);
+}
+
+/* DIVISORES */
+
+.section-divider {
+  margin: 38px auto;
+  color: var(--gold);
+  font-size: 1rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+}
+
+.section-divider:before,
+.section-divider:after {
+  content: "";
+  height: 1px;
+  width: 90px;
+  background: var(--line);
+}
+
+h2 {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  margin: 0 auto 22px;
+  color: var(--gold);
+  font: 300 .83rem Jost,sans-serif;
+  letter-spacing: .28em;
+  text-transform: uppercase;
+}
+
+h2:before,
+h2:after {
+  content: "";
+  height: 1px;
+  width: 34px;
+  background: var(--line);
+}
+
+.list {
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(2,minmax(0,1fr));
+  gap: 0 38px;
+  max-width: 650px;
+  margin: 0 auto;
+}
+
+.list li {
+  padding: 9px 4px;
+  border-bottom: 1px solid rgba(200,168,117,.12);
+  font-size: 1.24rem;
+  letter-spacing: .015em;
+}
+
+.dulce .list {
+  max-width: 650px;
+}
+
+.salado .list {
+  max-width: 590px;
+}
+
+/* CTA */
+
+.tagline {
+  margin: 38px auto 0;
+  color: var(--muted);
+  font: 300 .61rem Jost,sans-serif;
+  letter-spacing: .22em;
+  text-transform: uppercase;
+}
+
+.cta {
+  display: inline-block;
+  margin-top: 30px;
+  padding: 12px 30px;
+  border: 1px solid var(--gold);
+  border-radius: 999px;
+  color: var(--ivory);
+  font: 300 .68rem Jost,sans-serif;
+  letter-spacing: .2em;
+  text-transform: uppercase;
+  transition: .2s;
+}
+
+.cta:hover {
+  background: var(--gold);
+  color: #090807;
+}
+
+/* FOOTER */
+
+footer {
+  position: relative;
+  z-index: 1;
+  text-align: center;
+  padding: 24px 18px;
+  border-top: 1px solid rgba(200,168,117,.18);
+  color: var(--muted);
+  font: 300 .62rem Jost,sans-serif;
+  letter-spacing: .22em;
+}
+
+/* TABLET */
+
+@media (max-width: 850px) {
+
+  main {
+    width: calc(100% - 48px);
+    padding: 55px 0 65px;
+  }
+
+  .station,
+  .station.reverse {
+    grid-template-columns: 1fr;
+    gap: 26px;
+    margin: 42px auto 52px;
+  }
+
+  /* Foto siempre arriba y texto debajo */
+
+  .station .station-photo,
+  .station.reverse .station-photo {
+    order: 1;
+    width: 100%;
+    height: clamp(280px,55vw,420px);
+  }
+
+  .station .station-copy,
+  .station.reverse .station-copy {
+    order: 2;
+    padding: 0 8px;
+  }
+
+  .station h2 {
+    margin-bottom: 18px;
+  }
+
+  .station .list li {
+    font-size: 1.22rem;
+  }
+}
+
+/* MOVIL */
+
+@media (max-width: 560px) {
+
+  .top {
+    padding: 17px 18px;
+    gap: 12px;
+  }
+
+  .logo {
+    font-size: .9rem;
+    letter-spacing: .25em;
+  }
+
+  .back {
+    font-size: .57rem;
+    letter-spacing: .09em;
+  }
+
+  main {
+    width: calc(100% - 36px);
+    padding: 48px 0 55px;
+  }
+
+  .kicker {
+    font-size: .59rem;
+    letter-spacing: .25em;
+  }
+
+  h1 {
+    font-size: clamp(2.2rem,10vw,3.2rem);
+    letter-spacing: .09em;
+    margin: 15px 0;
+  }
+
+  .intro {
+    font-size: 1.05rem;
+    padding: 0 8px;
+    line-height: 1.5;
+  }
+
+  .ornament {
+    margin: 28px auto 20px;
+  }
+
+  .station,
+  .station.reverse {
+    gap: 22px;
+    margin: 34px auto 42px;
+  }
+
+  .station .station-photo,
+  .station.reverse .station-photo {
+    height: 260px;
+    width: 100%;
+    object-fit: cover;
+  }
+
+  .station .station-copy,
+  .station.reverse .station-copy {
+    padding: 0 5px;
+  }
+
+  .station h2 {
+    font-size: 1.3rem;
+    letter-spacing: .15em;
+    margin-bottom: 16px;
+  }
+
+  .station h2:after {
+    width: 38px;
+  }
+
+  .station .list {
+    width: 100%;
+  }
+
+  .station .list li {
+    font-size: 1.17rem;
+    line-height: 1.4;
+    padding: 10px 2px;
+  }
+
+  .section-divider {
+    margin: 28px auto;
+  }
+
+  .section-divider:before,
+  .section-divider:after {
+    width: 55px;
+  }
+
+  .tagline {
+    font-size: .57rem;
+    line-height: 1.7;
+    letter-spacing: .14em;
+    padding: 0 12px;
+  }
+
+  .cta {
+    font-size: .62rem;
+    padding: 12px 23px;
+  }
+
+  footer {
+    font-size: .56rem;
+    letter-spacing: .16em;
+  }
+}
+
+/* MOVILES MUY PEQUEÑOS */
+
+@media (max-width: 360px) {
+
+  .back {
+    font-size: .51rem;
+  }
+
+  .logo {
+    font-size: .8rem;
+  }
+
+  .station .station-photo,
+  .station.reverse .station-photo {
+    height: 225px;
+  }
+
+  .station h2 {
+    font-size: 1.15rem;
+  }
+
+  .station .list li {
+    font-size: 1.1rem;
+  }
 }
 </style>
 </head>
+
 <body>
+
 <header class="top">
-  <a class="logo" href="index.html">NINTAI<small>COCKTAILS</small></a>
+  <a class="logo" href="index.html">
+    NINTAI
+    <small>COCKTAILS</small>
+  </a>
+
   <a class="back" href="index.html">← Volver a inicio</a>
 </header>
 
 <main>
+
   <div class="kicker">Bodas &amp; eventos privados</div>
+
   <h1>Estaciones<br>gastronómicas</h1>
-  <p class="intro">Una selección de propuestas dulces y saladas para compartir, disfrutar y completar la experiencia de cada evento.</p>
+
+  <p class="intro">
+    Una selección de propuestas dulces y saladas para compartir,
+    disfrutar y completar la experiencia de cada evento.
+  </p>
 
   <div class="ornament">✧</div>
 
+  <!-- MESA DULCE -->
+
   <section class="station dulce" aria-labelledby="mesa-dulce-titulo">
+
     <div class="station-copy">
+
       <h2 id="mesa-dulce-titulo">Mesa dulce</h2>
+
       <ul class="list">
         <li>Gominolas, caramelos y nubes</li>
         <li>Macarons</li>
@@ -83,15 +547,28 @@ footer{position:relative;z-index:1;text-align:center;padding:24px 18px;border-to
         <li>Manzana caramelizada</li>
         <li>Brochetas de fruta con chocolate</li>
       </ul>
+
     </div>
-    <img class="station-photo" src="mesa-dulce.webp" alt="Mesa dulce de boda con macarons, fresas con chocolate y dulces variados al atardecer" loading="lazy">
+
+    <img
+      class="station-photo"
+      src="mesa-dulce.webp"
+      alt="Mesa dulce de boda con macarons, fresas con chocolate y dulces variados"
+      loading="lazy"
+    >
+
   </section>
 
   <div class="section-divider" aria-hidden="true">✧</div>
 
+  <!-- MESA SALADA -->
+
   <section class="station reverse salado" aria-labelledby="mesa-salada-titulo">
+
     <div class="station-copy">
+
       <h2 id="mesa-salada-titulo">Mesa salada</h2>
+
       <ul class="list">
         <li>Surtido de quesos</li>
         <li>Surtido de ibéricos</li>
@@ -102,14 +579,31 @@ footer{position:relative;z-index:1;text-align:center;padding:24px 18px;border-to
         <li>Hummus</li>
         <li>Pan, picos y mini tostadas</li>
       </ul>
+
     </div>
-    <img class="station-photo" src="mesa-salada.webp" alt="Mesa salada mediterránea con quesos, ibéricos, encurtidos, fruta y panes" loading="lazy">
+
+    <img
+      class="station-photo"
+      src="mesa-salada.webp"
+      alt="Mesa salada mediterránea con quesos, ibéricos, encurtidos, fruta y panes"
+      loading="lazy"
+    >
+
   </section>
 
-  <p class="tagline">Estaciones gastronómicas para bodas y eventos privados</p>
-  <a class="cta" href="index.html#reservar">Solicitar una propuesta →</a>
+  <p class="tagline">
+    Estaciones gastronómicas para bodas y eventos privados
+  </p>
+
+  <a class="cta" href="index.html#reservar">
+    Solicitar una propuesta →
+  </a>
+
 </main>
 
-<footer>NINTAI COCKTAILS · MALLORCA</footer>
+<footer>
+  NINTAI COCKTAILS · ISLAS BALEARES
+</footer>
+
 </body>
 </html>
