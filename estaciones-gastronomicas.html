@@ -5,8 +5,8 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#090807">
-<title>Estaciones gastronómicas · Nintai Cocktails</title>
-<meta name="description" content="Estaciones dulces y saladas para bodas y eventos privados de Nintai Cocktails.">
+<title data-i18n="pageTitle">Estaciones gastronómicas · Nintai Cocktails</title>
+<meta name="description" data-i18n-meta="description" content="Estaciones dulces y saladas para bodas y eventos privados de Nintai Cocktails.">
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -503,6 +503,34 @@ footer {
     font-size: 1.1rem;
   }
 }
+
+/* SELECTOR DE IDIOMAS EN CABECERA */
+.top{justify-content:flex-start;gap:clamp(10px,2vw,24px)}
+.top .logo{flex:0 0 auto}
+.language-bar{display:flex;align-items:center;justify-content:flex-start;gap:7px;padding:0;margin:0;background:transparent;border:0;flex:0 0 auto}
+.lang-btn{display:grid;place-items:center;width:34px;height:30px;padding:3px;border:1px solid transparent;border-radius:4px;background:transparent;cursor:pointer;opacity:.82;transition:opacity .2s,border-color .2s,background .2s,transform .2s}
+.flag-icon{display:block;width:24px;height:16px;border-radius:2px;box-shadow:0 0 0 1px rgba(238,231,219,.28);overflow:hidden}
+.lang-btn:hover,.lang-btn.active{border-color:var(--gold);background:rgba(200,168,117,.10);opacity:1;transform:translateY(-1px)}
+.lang-btn.active .flag-icon{box-shadow:0 0 0 1px var(--gold),0 0 10px rgba(200,168,117,.18)}
+.lang-btn:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+.top .back{margin-left:auto;white-space:nowrap}
+@media(max-width:560px){
+  .top{gap:7px;padding:15px 12px}
+  .language-bar{gap:2px}
+  .lang-btn{width:27px;height:27px;padding:2px}
+  .flag-icon{width:20px;height:14px}
+  .logo{font-size:.82rem;letter-spacing:.2em}
+  .logo small{font-size:.43rem}
+  .back{font-size:.51rem;letter-spacing:.06em}
+}
+@media(max-width:360px){
+  .top{gap:5px;padding-left:9px;padding-right:9px}
+  .lang-btn{width:24px;height:25px}
+  .flag-icon{width:18px;height:12px}
+  .logo{font-size:.74rem}
+  .back{font-size:.47rem}
+}
+
 </style>
 </head>
 
@@ -514,16 +542,31 @@ footer {
     <small>COCKTAILS</small>
   </a>
 
-  <a class="back" href="index.html">← Volver a inicio</a>
+  <nav class="language-bar" aria-label="Seleccionar idioma">
+    <button class="lang-btn active" type="button" data-lang="es" aria-label="Español" title="Español" aria-pressed="true">
+      <svg class="flag-icon" viewBox="0 0 30 20" role="img" aria-label="España"><rect width="30" height="20" fill="#AA151B"/><rect y="5" width="30" height="10" fill="#F1BF00"/></svg>
+    </button>
+    <button class="lang-btn" type="button" data-lang="en" aria-label="English" title="English" aria-pressed="false">
+      <svg class="flag-icon" viewBox="0 0 60 30" role="img" aria-label="United Kingdom"><rect width="60" height="30" fill="#012169"/><path d="M0 0L60 30M60 0L0 30" stroke="#fff" stroke-width="6"/><path d="M0 0L60 30M60 0L0 30" stroke="#C8102E" stroke-width="2.5"/><path d="M30 0V30M0 15H60" stroke="#fff" stroke-width="10"/><path d="M30 0V30M0 15H60" stroke="#C8102E" stroke-width="5"/></svg>
+    </button>
+    <button class="lang-btn" type="button" data-lang="de" aria-label="Deutsch" title="Deutsch" aria-pressed="false">
+      <svg class="flag-icon" viewBox="0 0 30 20" role="img" aria-label="Deutschland"><rect width="30" height="20" fill="#FFCE00"/><rect width="30" height="6.67" fill="#000"/><rect y="6.67" width="30" height="6.66" fill="#D00"/></svg>
+    </button>
+    <button class="lang-btn" type="button" data-lang="fr" aria-label="Français" title="Français" aria-pressed="false">
+      <svg class="flag-icon" viewBox="0 0 30 20" role="img" aria-label="France"><rect width="10" height="20" fill="#002395"/><rect x="10" width="10" height="20" fill="#fff"/><rect x="20" width="10" height="20" fill="#ED2939"/></svg>
+    </button>
+  </nav>
+
+  <a class="back" href="index.html" data-i18n="back">← Volver a inicio</a>
 </header>
 
 <main>
 
-  <div class="kicker">Bodas &amp; eventos privados</div>
+  <div class="kicker" data-i18n="kicker">Bodas &amp; eventos privados</div>
 
-  <h1>Estaciones<br>gastronómicas</h1>
+  <h1 data-i18n="heading">Estaciones<br>gastronómicas</h1>
 
-  <p class="intro">
+  <p class="intro" data-i18n="intro">
     Una selección de propuestas dulces y saladas para compartir,
     disfrutar y completar la experiencia de cada evento.
   </p>
@@ -536,16 +579,16 @@ footer {
 
     <div class="station-copy">
 
-      <h2 id="mesa-dulce-titulo">Mesa dulce</h2>
+      <h2 id="mesa-dulce-titulo" data-i18n="sweetTitle">Mesa dulce</h2>
 
       <ul class="list">
-        <li>Gominolas, caramelos y nubes</li>
-        <li>Macarons</li>
-        <li>Cookies de diferentes sabores y personalizadas</li>
-        <li>Palomitas dulces y nubes</li>
-        <li>Fresas bañadas en chocolate con diferentes chocolates y toppings</li>
-        <li>Manzana caramelizada</li>
-        <li>Brochetas de fruta con chocolate</li>
+        <li data-i18n="item0">Gominolas, caramelos y nubes</li>
+        <li data-i18n="item1">Macarons</li>
+        <li data-i18n="item2">Cookies de diferentes sabores y personalizadas</li>
+        <li data-i18n="item3">Palomitas dulces y nubes</li>
+        <li data-i18n="item4">Fresas bañadas en chocolate con diferentes chocolates y toppings</li>
+        <li data-i18n="item5">Manzana caramelizada</li>
+        <li data-i18n="item6">Brochetas de fruta con chocolate</li>
       </ul>
 
     </div>
@@ -553,7 +596,7 @@ footer {
     <img
       class="station-photo"
       src="mesa-dulce.webp"
-      alt="Mesa dulce de boda con macarons, fresas con chocolate y dulces variados"
+      alt="Mesa dulce de boda con macarons, fresas con chocolate y dulces variados" data-i18n-alt="sweetAlt"
       loading="lazy"
     >
 
@@ -567,17 +610,17 @@ footer {
 
     <div class="station-copy">
 
-      <h2 id="mesa-salada-titulo">Mesa salada</h2>
+      <h2 id="mesa-salada-titulo" data-i18n="savoryTitle">Mesa salada</h2>
 
       <ul class="list">
-        <li>Surtido de quesos</li>
-        <li>Surtido de ibéricos</li>
-        <li>Variedad de frutos secos</li>
-        <li>Variedad de fruta fresca</li>
-        <li>Encurtidos</li>
-        <li>Bastones de zanahoria y pepino</li>
-        <li>Hummus</li>
-        <li>Pan, picos y mini tostadas</li>
+        <li data-i18n="item7">Surtido de quesos</li>
+        <li data-i18n="item8">Surtido de ibéricos</li>
+        <li data-i18n="item9">Variedad de frutos secos</li>
+        <li data-i18n="item10">Variedad de fruta fresca</li>
+        <li data-i18n="item11">Encurtidos</li>
+        <li data-i18n="item12">Bastones de zanahoria y pepino</li>
+        <li data-i18n="item13">Hummus</li>
+        <li data-i18n="item14">Pan, picos y mini tostadas</li>
       </ul>
 
     </div>
@@ -585,25 +628,188 @@ footer {
     <img
       class="station-photo"
       src="mesa-salada.webp"
-      alt="Mesa salada mediterránea con quesos, ibéricos, encurtidos, fruta y panes"
+      alt="Mesa salada mediterránea con quesos, ibéricos, encurtidos, fruta y panes" data-i18n-alt="savoryAlt"
       loading="lazy"
     >
 
   </section>
 
-  <p class="tagline">
+  <p class="tagline" data-i18n="tagline">
     Estaciones gastronómicas para bodas y eventos privados
   </p>
 
-  <a class="cta" href="index.html#reservar">
+  <a class="cta" href="index.html#reservar" data-i18n="cta">
     Solicitar una propuesta →
   </a>
 
 </main>
 
-<footer>
+<footer data-i18n="footer">
   NINTAI COCKTAILS · ISLAS BALEARES
 </footer>
+
+
+<script>
+(() => {
+  const translations = {
+    es: {
+      pageTitle: 'Estaciones gastronómicas · Nintai Cocktails',
+      description: 'Estaciones dulces y saladas para bodas y eventos privados de Nintai Cocktails.',
+      back: '← Volver a inicio',
+      kicker: 'Bodas & eventos privados',
+      heading: 'Estaciones<br>gastronómicas',
+      intro: 'Una selección de propuestas dulces y saladas para compartir, disfrutar y completar la experiencia de cada evento.',
+      sweetTitle: 'Mesa dulce',
+      savoryTitle: 'Mesa salada',
+      item0: 'Gominolas, caramelos y nubes',
+      item1: 'Macarons',
+      item2: 'Cookies de diferentes sabores y personalizadas',
+      item3: 'Palomitas dulces y nubes',
+      item4: 'Fresas bañadas en chocolate con diferentes chocolates y toppings',
+      item5: 'Manzana caramelizada',
+      item6: 'Brochetas de fruta con chocolate',
+      item7: 'Surtido de quesos',
+      item8: 'Surtido de ibéricos',
+      item9: 'Variedad de frutos secos',
+      item10: 'Variedad de fruta fresca',
+      item11: 'Encurtidos',
+      item12: 'Bastones de zanahoria y pepino',
+      item13: 'Hummus',
+      item14: 'Pan, picos y mini tostadas',
+      tagline: 'Estaciones gastronómicas para bodas y eventos privados',
+      cta: 'Solicitar una propuesta →',
+      footer: 'NINTAI COCKTAILS · ISLAS BALEARES',
+      sweetAlt: 'Mesa dulce de boda con macarons, fresas con chocolate y dulces variados',
+      savoryAlt: 'Mesa salada mediterránea con quesos, ibéricos, encurtidos, fruta y panes'
+    },
+    en: {
+      pageTitle: 'Gastronomic Stations · Nintai Cocktails',
+      description: 'Sweet and savoury food stations for weddings and private events by Nintai Cocktails.',
+      back: '← Back to home',
+      kicker: 'Weddings & private events',
+      heading: 'Gastronomic<br>stations',
+      intro: 'A curated selection of sweet and savoury treats to share, enjoy and complete the experience of every event.',
+      sweetTitle: 'Sweet table',
+      savoryTitle: 'Savoury table',
+      item0: 'Gummies, sweets and marshmallows',
+      item1: 'Macarons',
+      item2: 'Cookies in a range of flavours, including personalised options',
+      item3: 'Sweet popcorn and marshmallows',
+      item4: 'Chocolate-dipped strawberries with a choice of chocolates and toppings',
+      item5: 'Caramelised apple',
+      item6: 'Chocolate-dipped fruit skewers',
+      item7: 'Selection of cheeses',
+      item8: 'Selection of Spanish cured meats',
+      item9: 'Assorted nuts',
+      item10: 'Fresh seasonal fruit',
+      item11: 'Pickles and preserves',
+      item12: 'Carrot and cucumber sticks',
+      item13: 'Hummus',
+      item14: 'Bread, breadsticks and mini toasts',
+      tagline: 'Gastronomic stations for weddings and private events',
+      cta: 'Request a proposal →',
+      footer: 'NINTAI COCKTAILS · BALEARIC ISLANDS',
+      sweetAlt: 'Wedding sweet table with macarons, chocolate strawberries and assorted sweets',
+      savoryAlt: 'Mediterranean savoury table with cheeses, cured meats, pickles, fruit and breads'
+    },
+    de: {
+      pageTitle: 'Kulinarische Stationen · Nintai Cocktails',
+      description: 'Süße und herzhafte Genussstationen für Hochzeiten und private Veranstaltungen von Nintai Cocktails.',
+      back: '← Zur Startseite',
+      kicker: 'Hochzeiten & private Veranstaltungen',
+      heading: 'Kulinarische<br>Stationen',
+      intro: 'Eine ausgewählte Vielfalt an süßen und herzhaften Köstlichkeiten zum Teilen und Genießen – für das besondere Erlebnis jeder Veranstaltung.',
+      sweetTitle: 'Süße Tafel',
+      savoryTitle: 'Herzhafte Tafel',
+      item0: 'Fruchtgummis, Bonbons und Marshmallows',
+      item1: 'Macarons',
+      item2: 'Cookies in verschiedenen Geschmacksrichtungen, auch personalisiert',
+      item3: 'Süßes Popcorn und Marshmallows',
+      item4: 'Schokoladen-Erdbeeren mit verschiedenen Schokoladen und Toppings',
+      item5: 'Karamellisierter Apfel',
+      item6: 'Obstspieße mit Schokolade',
+      item7: 'Käseauswahl',
+      item8: 'Auswahl spanischer iberischer Wurstspezialitäten',
+      item9: 'Verschiedene Nüsse',
+      item10: 'Frisches Obst',
+      item11: 'Eingelegtes Gemüse',
+      item12: 'Karotten- und Gurkensticks',
+      item13: 'Hummus',
+      item14: 'Brot, Knabbergebäck und Mini-Toasts',
+      tagline: 'Kulinarische Stationen für Hochzeiten und private Veranstaltungen',
+      cta: 'Angebot anfragen →',
+      footer: 'NINTAI COCKTAILS · BALEAREN',
+      sweetAlt: 'Süße Hochzeitstafel mit Macarons, Erdbeeren mit Schokolade und verschiedenen Süßigkeiten',
+      savoryAlt: 'Mediterrane herzhafte Tafel mit Käse, Wurstwaren, eingelegtem Gemüse, Obst und Brot'
+    },
+    fr: {
+      pageTitle: 'Stations gastronomiques · Nintai Cocktails',
+      description: 'Des stations gourmandes sucrées et salées pour les mariages et événements privés par Nintai Cocktails.',
+      back: '← Retour à l’accueil',
+      kicker: 'Mariages & événements privés',
+      heading: 'Stations<br>gastronomiques',
+      intro: 'Une sélection raffinée de propositions sucrées et salées à partager et à savourer pour sublimer chaque événement.',
+      sweetTitle: 'Table sucrée',
+      savoryTitle: 'Table salée',
+      item0: 'Bonbons gélifiés, confiseries et guimauves',
+      item1: 'Macarons',
+      item2: 'Cookies aux différentes saveurs, personnalisables',
+      item3: 'Pop-corn sucré et guimauves',
+      item4: 'Fraises enrobées de chocolat avec différents chocolats et garnitures',
+      item5: 'Pomme caramélisée',
+      item6: 'Brochettes de fruits au chocolat',
+      item7: 'Assortiment de fromages',
+      item8: 'Assortiment de charcuteries ibériques',
+      item9: 'Assortiment de fruits secs',
+      item10: 'Fruits frais variés',
+      item11: 'Légumes et condiments marinés',
+      item12: 'Bâtonnets de carotte et de concombre',
+      item13: 'Houmous',
+      item14: 'Pain, gressins et mini-toasts',
+      tagline: 'Stations gastronomiques pour mariages et événements privés',
+      cta: 'Demander une proposition →',
+      footer: 'NINTAI COCKTAILS · ÎLES BALÉARES',
+      sweetAlt: 'Table sucrée de mariage avec macarons, fraises au chocolat et confiseries variées',
+      savoryAlt: 'Table salée méditerranéenne avec fromages, charcuteries, condiments marinés, fruits et pains'
+    }
+  };
+
+  function setLanguage(lang) {
+    const dict = translations[lang] || translations.es;
+    document.documentElement.lang = lang;
+    document.querySelectorAll('[data-i18n]').forEach(el => {
+      const key = el.dataset.i18n;
+      if (dict[key] !== undefined) el.innerHTML = dict[key];
+    });
+    document.querySelectorAll('[data-i18n-meta]').forEach(el => {
+      const key = el.dataset.i18nMeta;
+      if (dict[key] !== undefined) el.setAttribute('content', dict[key]);
+    });
+    document.querySelectorAll('[data-i18n-alt]').forEach(el => {
+      const key = el.dataset.i18nAlt;
+      if (dict[key] !== undefined) el.setAttribute('alt', dict[key]);
+    });
+    document.title = dict.pageTitle;
+    document.querySelectorAll('.lang-btn').forEach(btn => {
+      const active = btn.dataset.lang === lang;
+      btn.classList.toggle('active', active);
+      btn.setAttribute('aria-pressed', String(active));
+    });
+    try { localStorage.setItem('nintai-stations-language', lang); } catch (e) {}
+  }
+
+  document.querySelectorAll('.lang-btn').forEach(btn => {
+    btn.addEventListener('click', () => setLanguage(btn.dataset.lang));
+  });
+
+  let initial = 'es';
+  try {
+    const saved = localStorage.getItem('nintai-stations-language');
+    if (saved && translations[saved]) initial = saved;
+  } catch (e) {}
+  setLanguage(initial);
+})();
+</script>
 
 </body>
 </html>
